@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10251c">
+<title>Sai Nursery | Dhananjay POS Demo</title>
+<style>
+:root{--bg:#f3f7f2;--panel:#fff;--ink:#183126;--muted:#718177;--green:#247a4b;--green2:#e5f3e9;--line:#e2ebe3;--dark:#10251c;--orange:#f3a640;--shadow:0 8px 28px rgba(22,60,38,.08)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}
+.topbar{background:var(--dark);color:#fff;padding:14px 22px;display:flex;align-items:center;justify-content:space-between;gap:12px;position:sticky;top:0;z-index:5;box-shadow:0 4px 16px #10251c22}
+.brand{display:flex;align-items:center;gap:11px}.logo{width:42px;height:42px;border-radius:13px;background:#dff4e5;color:#1c7544;display:grid;place-items:center;font-size:23px}.brand h1{font-size:17px;margin:0}.brand small{color:#b9d3c1;font-size:11px}
+.top-actions{display:flex;align-items:center;gap:8px}.status{font-size:11px;color:#d7f3df;background:#234d37;padding:7px 10px;border-radius:20px}
+.btn{padding:10px 14px;border-radius:10px;font-weight:700;font-size:13px;background:var(--green);color:white}.btn.secondary{background:#edf4ef;color:#244b35}.btn.outline{background:transparent;border:1px solid var(--line);color:var(--ink)}.btn.warn{background:#fff1dc;color:#87520a}.btn.small{padding:7px 10px;font-size:12px}
+.layout{max-width:1450px;margin:auto;padding:22px;display:grid;grid-template-columns: minmax(0,1.55fr) minmax(320px,.85fr);gap:20px}
+.welcome{background:linear-gradient(120deg,#17452d,#28794b);color:#fff;padding:23px;border-radius:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px;overflow:hidden}.welcome h2{margin:0 0 6px;font-size:23px}.welcome p{margin:0;color:#d8eee0;font-size:13px}.welcome .plant{font-size:54px;opacity:.9}
+.section-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:18px 0 12px}.section-head h3{margin:0;font-size:17px}.muted{color:var(--muted);font-size:12px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:20px}.stat{background:var(--panel);padding:15px;border:1px solid var(--line);border-radius:14px;box-shadow:var(--shadow)}.stat span{font-size:11px;color:var(--muted)}.stat strong{display:block;font-size:22px;margin-top:5px}
+.tools{display:flex;gap:9px;margin-bottom:13px}.tools input{flex:1;min-width:0}
+input,textarea,select{width:100%;padding:11px 12px;border:1px solid #dce7de;border-radius:10px;background:#fff;color:var(--ink);outline:none}input:focus,textarea:focus,select:focus{border-color:#58a477;box-shadow:0 0 0 3px #58a4771b}
+.categories{display:flex;gap:7px;overflow:auto;padding-bottom:8px;margin-bottom:10px}.chip{white-space:nowrap;padding:8px 12px;border-radius:20px;background:#e8efe9;color:#42604c;font-size:12px;font-weight:650}.chip.active{background:var(--green);color:white}
+.products{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:11px}.product{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px;box-shadow:var(--shadow);min-width:0}.product .emoji{height:52px;background:#eff7f0;border-radius:10px;display:grid;place-items:center;font-size:29px;margin-bottom:9px}.product h4{font-size:13px;margin:0 0 5px}.product .meta{font-size:11px;color:var(--muted)}.product-bottom{display:flex;align-items:center;justify-content:space-between;gap:5px;margin-top:11px}.price{font-weight:800;font-size:14px}.add{background:var(--green2);color:#1d7542;border-radius:9px;padding:8px 11px;font-weight:800}
+.panel{background:#fff;border:1px solid var(--line);border-radius:17px;padding:18px;box-shadow:var(--shadow);height:fit-content;position:sticky;top:83px}.panel h3{margin:0;font-size:18px}.panel-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:9px}.field{margin-bottom:10px}.field label{display:block;font-size:11px;font-weight:700;color:#627367;margin:0 0 5px}.field.full{grid-column:1/-1}
+.cart{margin:12px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);max-height:240px;overflow:auto}.empty{text-align:center;padding:25px 8px;color:var(--muted);font-size:13px}.cart-row{display:grid;grid-template-columns:1fr auto;gap:8px;padding:11px 0;border-bottom:1px solid #edf2ed}.cart-row:last-child{border:0}.cart-row strong{font-size:12px}.cart-row small{display:block;color:var(--muted);margin-top:3px}.qty{display:flex;align-items:center;gap:7px}.qty button{width:25px;height:25px;border-radius:8px;background:#edf4ef;color:#245b39;font-weight:900}.qty b{font-size:12px;min-width:12px;text-align:center}
+.totals{display:grid;gap:8px;margin:13px 0}.total-line{display:flex;justify-content:space-between;font-size:13px;color:#526357}.total-line.grand{border-top:1px dashed #cbd9ce;padding-top:11px;color:var(--ink);font-weight:800;font-size:18px}.checkout{display:grid;grid-template-columns:1fr 1fr;gap:8px}.checkout .btn{padding:12px 8px}
+.bottom-note{text-align:center;padding:24px 12px 85px;color:#738177;font-size:11px}.bottom-note strong{color:#285a3b}
+.nav-mobile{display:none}.modal-backdrop{display:none;position:fixed;inset:0;background:#07170dcc;z-index:20;align-items:center;justify-content:center;padding:16px}.modal-backdrop.show{display:flex}.modal{background:white;border-radius:18px;padding:20px;width:min(520px,100%);max-height:90vh;overflow:auto}.modal h3{margin:0 0 15px}.modal-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:15px}.notice{background:#fff8e9;border:1px solid #f1dfb9;padding:10px 12px;border-radius:10px;font-size:11px;color:#76541c;margin-top:12px}
+#receipt{display:none}
+@media(max-width:900px){.layout{grid-template-columns:1fr;padding:15px}.panel{position:static}.products{grid-template-columns:repeat(3,minmax(0,1fr))}.topbar{padding:12px 15px}}
+@media(max-width:560px){.topbar{padding:10px 12px}.brand h1{font-size:14px}.brand small{font-size:9px}.logo{width:37px;height:37px}.status{display:none}.top-actions .btn{padding:8px 10px;font-size:11px}.layout{padding:12px;gap:13px}.welcome{padding:17px;border-radius:14px}.welcome h2{font-size:19px}.welcome .plant{font-size:42px}.stats{gap:7px}.stat{padding:11px}.stat strong{font-size:17px}.stat span{font-size:10px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.product{padding:10px}.product .emoji{height:45px}.panel{padding:14px}.form-grid{gap:7px}.bottom-note{padding-bottom:90px}.nav-mobile{display:flex;position:fixed;bottom:0;left:0;right:0;background:#fff;border-top:1px solid var(--line);z-index:8;justify-content:space-around;padding:8px 5px calc(8px + env(safe-area-inset-bottom));box-shadow:0 -5px 20px #12331a12}.nav-mobile button{background:none;color:#627367;font-size:10px;display:grid;justify-items:center;gap:3px}.nav-mobile b{font-size:19px}.nav-mobile button.active{color:var(--green)}}
+@media print{
+ @page{size:80mm auto;margin:3mm}
+ body{background:white!important;color:#000!important;font-family:Arial,sans-serif}
+ body *{visibility:hidden!important}
+ #receipt,#receipt *{visibility:visible!important}
+ #receipt{display:block!important;position:absolute;left:0;top:0;width:74mm;padding:0;color:#000;font-size:11px}
+ .r-center{text-align:center}.r-shop{font-size:18px;font-weight:800;margin-bottom:3px}.r-small{font-size:9px}.r-rule{border-top:1px dashed #333;margin:7px 0}.r-table{width:100%;border-collapse:collapse;font-size:10px}.r-table th,.r-table td{padding:4px 1px;text-align:left}.r-table th:last-child,.r-table td:last-child{text-align:right}.r-total{display:flex;justify-content:space-between;margin:4px 0}.r-grand{font-size:15px;font-weight:800}.r-footer{margin-top:10px;text-align:center;font-size:9px}
+}
+@media print and (max-width:600px){@page{size:58mm auto;margin:2mm}#receipt{width:54mm;font-size:10px}.r-shop{font-size:15px}.r-table{font-size:9px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="brand"><div class="logo">🌱</div><div><h1 id="topShop">Sai Nursery</h1><small>DHANANJAY POS • DEMO</small></div></div>
+ <div class="top-actions"><span class="status">● Offline-ready demo</span><button class="btn secondary" onclick="openHistory()">📅 History</button><button class="btn secondary" onclick="openSettings()">⚙ Shop Edit</button></div>
+</header>
+<main class="layout" id="mainLayout">
+ <section>
+  <div class="welcome"><div><h2>Welcome to <span id="welcomeShop">Sai Nursery</span></h2><p>Plants • Flowers • Pots • Gardening Essentials</p></div><div class="plant">🪴</div></div>
+  <div class="stats">
+   <div class="stat"><span>Today's Sales</span><strong id="salesStat">₹0</strong></div>
+   <div class="stat"><span>Products</span><strong id="productStat">8</strong></div>
+   <div class="stat"><span>Current Bill</span><strong id="countStat">0 items</strong></div>
+  </div>
+  <div class="section-head"><h3>🌿 Products</h3><span class="muted">Tap + to add</span></div>
+  <div class="tools"><input id="search" placeholder="Search plants, pots, fertilizer..." oninput="renderProducts()"><button class="btn secondary" onclick="openAddProduct()">＋ Add</button></div>
+  <div class="categories" id="categories"></div>
+  <div class="products" id="products"></div>
+ </section>
+ <aside class="panel" id="billingPanel">
+  <div class="panel-head"><h3>🧾 Create Bill</h3><span class="muted" id="billNo">SN-001</span></div>
+  <div class="form-grid">
+   <div class="field"><label>Customer Name</label><input id="custName" placeholder="Customer name"></div>
+   <div class="field"><label>Mobile Number</label><input id="custPhone" inputmode="numeric" placeholder="Mobile number"></div>
+   <div class="field full"><label>Customer Address (optional)</label><input id="custAddress" placeholder="Address"></div>
+  </div>
+  <div class="cart" id="cart"><div class="empty">🌱 अजून Product निवडलेले नाहीत</div></div>
+  <div class="field"><label>Discount (₹)</label><input id="discount" type="number" min="0" value="0" oninput="updateTotals()"></div>
+  <div class="field"><label>Bill Note</label><textarea id="billNote" rows="2" placeholder="Thank you! Visit again..."></textarea></div>
+  <div class="totals">
+   <div class="total-line"><span>Subtotal</span><b id="subtotal">₹0.00</b></div>
+   <div class="total-line"><span>Discount</span><b id="discountView">− ₹0.00</b></div>
+   <div class="total-line grand"><span>Grand Total</span><span id="grandTotal">₹0.00</span></div>
+  </div>
+  <div class="checkout"><button class="btn" onclick="printBill()">🖨 Print Bill</button><button class="btn secondary" onclick="saveBill()">✓ Save Bill</button></div>
+  <div class="notice">Demo Mode: माहिती या browser/device मध्येच सेव्ह होते. हा sample demo आहे; Firebase किंवा multi-device sync जोडलेले नाही.</div>
+ </aside>
+</main>
+<footer class="bottom-note">Demo Store • <strong>Website by Dhananjay Web Studio</strong><br><strong>Software by Dhananjay Uphade</strong></footer>
+<nav class="nav-mobile"><button class="active" onclick="scrollTo({top:0,behavior:'smooth'})"><b>⌂</b>Home</button><button onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})"><b>▦</b>Products</button><button onclick="document.getElementById('billingPanel').scrollIntoView({behavior:'smooth'})"><b>🧾</b>Billing</button><button onclick="openSettings()"><b>⚙</b>Settings</button></nav>
+
+<div class="modal-backdrop" id="settingsModal"><div class="modal">
+ <h3>⚙ Shop Settings – Edit Menu</h3>
+ <div class="field"><label>Shop Name</label><input id="setName"></div>
+ <div class="field"><label>Website URL</label><input id="setWebsite" placeholder="https://example.com"></div>
+ <div class="field"><label>Mobile Number</label><input id="setPhone"></div>
+ <div class="field"><label>Shop Address</label><textarea id="setAddress" rows="2"></textarea></div>
+ <div class="field"><label>GST Number (optional)</label><input id="setGst"></div>
+ <div class="field"><label>Logo Emoji (उदा. 🌱)</label><input id="setLogo" maxlength="8"></div>
+ <div class="modal-actions"><button class="btn outline" onclick="closeModal('settingsModal')">Cancel</button><button class="btn" onclick="saveSettings()">Save Changes</button></div>
+</div></div>
+
+<div class="modal-backdrop" id="historyModal"><div class="modal" style="width:min(760px,100%)">
+ <h3>📅 Sales History</h3>
+ <div class="form-grid">
+  <div class="field"><label>Select Date</label><input id="historyDate" type="date" onchange="renderHistory()"></div>
+  <div class="field"><label>Search Customer / Bill No.</label><input id="historySearch" placeholder="Search..." oninput="renderHistory()"></div>
+ </div>
+ <div class="stats" style="margin:8px 0 14px">
+  <div class="stat"><span>Selected Day Sales</span><strong id="historyDayTotal">₹0</strong></div>
+  <div class="stat"><span>Bills Found</span><strong id="historyBillCount">0</strong></div>
+  <div class="stat"><span>All-time Sales</span><strong id="historyAllTotal">₹0</strong></div>
+ </div>
+ <div id="historyList" style="max-height:42vh;overflow:auto"></div>
+ <div class="modal-actions"><button class="btn outline" onclick="clearHistoryFilter()">Show All</button><button class="btn" onclick="closeModal('historyModal')">Close</button></div>
+</div></div>
+
+<div class="modal-backdrop" id="productModal"><div class="modal">
+ <h3>＋ Add Product</h3>
+ <div class="field"><label>Product Name</label><input id="newName" placeholder="e.g. Jasmine Plant"></div>
+ <div class="form-grid"><div class="field"><label>Price (₹)</label><input id="newPrice" type="number" min="0"></div><div class="field"><label>Category</label><select id="newCat"><option>Plants</option><option>Flowers</option><option>Pots</option><option>Fertilizers</option><option>Seeds</option></select></div></div>
+ <div class="field"><label>Emoji</label><input id="newEmoji" value="🌿" maxlength="8"></div>
+ <div class="modal-actions"><button class="btn outline" onclick="closeModal('productModal')">Cancel</button><button class="btn" onclick="addProduct()">Add Product</button></div>
+</div></div>
+
+<div id="receipt"></div>
+<script>
+const defaultProducts=[
+ {id:1,name:"Rose Plant",cat:"Plants",price:80,emoji:"🌹"},
+ {id:2,name:"Money Plant",cat:"Plants",price:50,emoji:"🪴"},
+ {id:3,name:"Jasmine Plant",cat:"Plants",price:70,emoji:"🌼"},
+ {id:4,name:"Marigold",cat:"Flowers",price:30,emoji:"🌼"},
+ {id:5,name:"Ceramic Pot",cat:"Pots",price:120,emoji:"🏺"},
+ {id:6,name:"Plastic Pot",cat:"Pots",price:40,emoji:"🪴"},
+ {id:7,name:"Organic Compost",cat:"Fertilizers",price:90,emoji:"🌱"},
+ {id:8,name:"Flower Seeds",cat:"Seeds",price:35,emoji:"🌻"}
+];
+let products=JSON.parse(localStorage.getItem("sai_pos_products")||"null")||defaultProducts;
+let shop=JSON.parse(localStorage.getItem("sai_pos_shop")||"null")||{name:"Sai Nursery",website:"",phone:"",address:"",gst:"",logo:"🌱"};
+let cart={},activeCat="All",savedSales=JSON.parse(localStorage.getItem("sai_pos_sales")||"[]");
+let billCounter=Number(localStorage.getItem("sai_pos_counter")||1);
+const money=n=>"₹"+Number(n||0).toFixed(2);
+function persist(){localStorage.setItem("sai_pos_products",JSON.stringify(products));localStorage.setItem("sai_pos_shop",JSON.stringify(shop));localStorage.setItem("sai_pos_sales",JSON.stringify(savedSales));localStorage.setItem("sai_pos_counter",billCounter)}
+function currentBillNo(){return "SN-"+String(billCounter).padStart(3,"0")}
+function renderHeader(){document.getElementById("topShop").textContent=shop.name;document.getElementById("welcomeShop").textContent=shop.name;document.querySelector(".logo").textContent=shop.logo||"🌱"}
+function renderCategories(){let cats=["All",...new Set(products.map(p=>p.cat))];document.getElementById("categories").innerHTML=cats.map(c=>`<button class="chip ${activeCat===c?'active':''}" onclick="setCategory('${c.replace(/'/g,"\\'")}')">${c}</button>`).join("")}
+function setCategory(c){activeCat=c;renderProducts()}
+function renderProducts(){renderCategories();let q=document.getElementById("search").value.toLowerCase();let list=products.filter(p=>(activeCat==="All"||p.cat===activeCat)&&p.name.toLowerCase().includes(q));document.getElementById("productStat").textContent=products.length;document.getElementById("products").innerHTML=list.map(p=>`<article class="product"><div class="emoji">${p.emoji||"🌿"}</div><h4>${esc(p.name)}</h4><div class="meta">${esc(p.cat)}</div><div class="product-bottom"><span class="price">${money(p.price)}</span><button class="add" onclick="addToCart(${p.id})">＋ Add</button></div></article>`).join("")||'<div class="empty">Product सापडला नाही.</div>'}
+function addToCart(id){cart[id]=(cart[id]||0)+1;renderCart()}
+function changeQty(id,delta){cart[id]=(cart[id]||0)+delta;if(cart[id]<=0)delete cart[id];renderCart()}
+function renderCart(){let entries=Object.entries(cart);document.getElementById("countStat").textContent=entries.reduce((s,[,q])=>s+q,0)+" items";document.getElementById("cart").innerHTML=entries.length?entries.map(([id,q])=>{let p=products.find(x=>x.id==id);if(!p)return "";return `<div class="cart-row"><div><strong>${esc(p.name)}</strong><small>${money(p.price)} × ${q} = ${money(p.price*q)}</small></div><div class="qty"><button onclick="changeQty(${id},-1)">−</button><b>${q}</b><button onclick="changeQty(${id},1)">+</button></div></div>`}).join(""):'<div class="empty">🌱 अजून Product निवडलेले नाहीत</div>';updateTotals()}
+function calc(){let subtotal=Object.entries(cart).reduce((s,[id,q])=>{let p=products.find(x=>x.id==id);return s+(p?p.price*q:0)},0);let discount=Math.min(subtotal,Math.max(0,Number(document.getElementById("discount").value)||0));return {subtotal,discount,total:subtotal-discount}}
+function updateTotals(){let t=calc();document.getElementById("subtotal").textContent=money(t.subtotal);document.getElementById("discountView").textContent="− "+money(t.discount);document.getElementById("grandTotal").textContent=money(t.total)}
+function openSettings(){document.getElementById("setName").value=shop.name;document.getElementById("setWebsite").value=shop.website;document.getElementById("setPhone").value=shop.phone;document.getElementById("setAddress").value=shop.address;document.getElementById("setGst").value=shop.gst;document.getElementById("setLogo").value=shop.logo;document.getElementById("settingsModal").classList.add("show")}
+function saveSettings(){shop={name:document.getElementById("setName").value.trim()||"Sai Nursery",website:document.getElementById("setWebsite").value.trim(),phone:document.getElementById("setPhone").value.trim(),address:document.getElementById("setAddress").value.trim(),gst:document.getElementById("setGst").value.trim(),logo:document.getElementById("setLogo").value.trim()||"🌱"};persist();renderHeader();closeModal("settingsModal")}
+function openAddProduct(){document.getElementById("productModal").classList.add("show")}
+function addProduct(){let name=document.getElementById("newName").value.trim(),price=Number(document.getElementById("newPrice").value);if(!name||!Number.isFinite(price)||price<0){alert("Product नाव आणि योग्य किंमत भरा.");return}products.push({id:Date.now(),name,price,cat:document.getElementById("newCat").value,emoji:document.getElementById("newEmoji").value||"🌿"});persist();document.getElementById("newName").value="";document.getElementById("newPrice").value="";closeModal("productModal");activeCat="All";renderProducts()}
+function closeModal(id){document.getElementById(id).classList.remove("show")}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function receiptHTML(){let t=calc(),name=document.getElementById("custName").value.trim(),phone=document.getElementById("custPhone").value.trim(),address=document.getElementById("custAddress").value.trim(),note=document.getElementById("billNote").value.trim();let rows=Object.entries(cart).map(([id,q])=>{let p=products.find(x=>x.id==id);return p?`<tr><td>${esc(p.name)}<br><small>${money(p.price)} × ${q}</small></td><td>${money(p.price*q)}</td></tr>`:""}).join("");return `<div class="r-center"><div class="r-shop">${esc(shop.logo)} ${esc(shop.name)}</div>${shop.website?`<div class="r-small">${esc(shop.website)}</div>`:""}${shop.phone?`<div class="r-small">Phone: ${esc(shop.phone)}</div>`:""}${shop.address?`<div class="r-small">${esc(shop.address)}</div>`:""}${shop.gst?`<div class="r-small">GSTIN: ${esc(shop.gst)}</div>`:""}<div class="r-rule"></div><b>SALES BILL</b><div class="r-small">${currentBillNo()} | ${new Date().toLocaleString("en-IN")}</div></div><div class="r-rule"></div><div class="r-small">Customer: ${esc(name||"Walk-in Customer")}<br>Mobile: ${esc(phone||"—")}<br>Address: ${esc(address||"—")}</div><div class="r-rule"></div><table class="r-table"><thead><tr><th>Item</th><th>Amount</th></tr></thead><tbody>${rows}</tbody></table><div class="r-rule"></div><div class="r-total"><span>Subtotal</span><b>${money(t.subtotal)}</b></div><div class="r-total"><span>Discount</span><b>− ${money(t.discount)}</b></div><div class="r-total r-grand"><span>Grand Total</span><span>${money(t.total)}</span></div>${note?`<div class="r-rule"></div><div class="r-small">Note: ${esc(note)}</div>`:""}<div class="r-footer"><div class="r-rule"></div><b>Thank You! Visit Again 🌱</b><br>Website by Dhananjay Web Studio<br><b>Software by Dhananjay Uphade</b></div>`}
+function printBill(){if(!Object.keys(cart).length){alert("Print करण्यापूर्वी Product निवडा.");return}document.getElementById("receipt").innerHTML=receiptHTML();window.print()}
+function saveBill(){if(!Object.keys(cart).length){alert("कृपया आधी Product निवडा.");return}let t=calc(),date=new Date().toISOString();let items=Object.entries(cart).map(([id,q])=>{let p=products.find(x=>x.id==id);return p?{id:p.id,name:p.name,price:p.price,qty:q,amount:p.price*q}:null}).filter(Boolean);savedSales.push({bill:currentBillNo(),date,customer:document.getElementById("custName").value.trim(),phone:document.getElementById("custPhone").value.trim(),address:document.getElementById("custAddress").value.trim(),note:document.getElementById("billNote").value.trim(),subtotal:t.subtotal,discount:t.discount,total:t.total,items});billCounter++;persist();updateSales();document.getElementById("billNo").textContent=currentBillNo();cart={};document.getElementById("custName").value="";document.getElementById("custPhone").value="";document.getElementById("custAddress").value="";document.getElementById("discount").value=0;document.getElementById("billNote").value="";renderCart();alert("Demo Bill सेव्ह झाले! Sales History मध्ये पाहू शकता.")}
+
+function openHistory(){document.getElementById("historyDate").value=new Date().toISOString().slice(0,10);document.getElementById("historySearch").value="";renderHistory();document.getElementById("historyModal").classList.add("show")}
+function clearHistoryFilter(){document.getElementById("historyDate").value="";document.getElementById("historySearch").value="";renderHistory()}
+function renderHistory(){
+ let date=document.getElementById("historyDate").value,query=document.getElementById("historySearch").value.toLowerCase();
+ let dayRows=savedSales.filter(x=>!date||new Date(x.date).toLocaleDateString("en-CA")===date);
+ let rows=dayRows.filter(x=>(x.bill||"").toLowerCase().includes(query)||(x.customer||"").toLowerCase().includes(query)||(x.phone||"").includes(query)).sort((a,b)=>new Date(b.date)-new Date(a.date));
+ document.getElementById("historyDayTotal").textContent=money(dayRows.reduce((n,x)=>n+Number(x.total||0),0));
+ document.getElementById("historyBillCount").textContent=rows.length;
+ document.getElementById("historyAllTotal").textContent=money(savedSales.reduce((n,x)=>n+Number(x.total||0),0));
+ document.getElementById("historyList").innerHTML=rows.length?rows.map((x,i)=>`<div style="border:1px solid var(--line);border-radius:12px;padding:12px;margin-bottom:9px">
+  <div style="display:flex;justify-content:space-between;gap:8px;align-items:start"><div><b>${esc(x.bill)}</b><div class="muted">${new Date(x.date).toLocaleString("en-IN")}</div><div style="font-size:12px;margin-top:4px">${esc(x.customer||"Walk-in Customer")} · ${esc(x.phone||"No mobile")}</div></div><b style="white-space:nowrap">${money(x.total)}</b></div>
+  <div class="muted" style="margin-top:7px">${(x.items||[]).map(it=>`${esc(it.name)} × ${it.qty}`).join(" · ")||"Legacy record – item details not available"}</div>
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:9px"><span class="muted">Discount: ${money(x.discount||0)}</span><button class="btn secondary small" onclick="reprintSavedBill(${savedSales.indexOf(x)})">🖨 Reprint</button></div>
+ </div>`).join(""):'<div class="empty">या निवडलेल्या तारखेसाठी कोणतेही बिल नाही.</div>';
+}
+function reprintSavedBill(index){
+ let x=savedSales[index];if(!x)return;
+ let rows=(x.items||[]).map(it=>`<tr><td>${esc(it.name)}<br><small>${money(it.price)} × ${it.qty}</small></td><td>${money(it.amount)}</td></tr>`).join("");
+ document.getElementById("receipt").innerHTML=`<div class="r-center"><div class="r-shop">${esc(shop.logo)} ${esc(shop.name)}</div>${shop.website?`<div class="r-small">${esc(shop.website)}</div>`:""}${shop.phone?`<div class="r-small">Phone: ${esc(shop.phone)}</div>`:""}${shop.address?`<div class="r-small">${esc(shop.address)}</div>`:""}${shop.gst?`<div class="r-small">GSTIN: ${esc(shop.gst)}</div>`:""}<div class="r-rule"></div><b>SALES BILL</b><div class="r-small">${esc(x.bill)} | ${new Date(x.date).toLocaleString("en-IN")}</div></div><div class="r-rule"></div><div class="r-small">Customer: ${esc(x.customer||"Walk-in Customer")}<br>Mobile: ${esc(x.phone||"—")}<br>Address: ${esc(x.address||"—")}</div><div class="r-rule"></div><table class="r-table"><thead><tr><th>Item</th><th>Amount</th></tr></thead><tbody>${rows}</tbody></table><div class="r-rule"></div><div class="r-total"><span>Subtotal</span><b>${money(x.subtotal||x.total)}</b></div><div class="r-total"><span>Discount</span><b>− ${money(x.discount||0)}</b></div><div class="r-total r-grand"><span>Grand Total</span><span>${money(x.total)}</span></div>${x.note?`<div class="r-rule"></div><div class="r-small">Note: ${esc(x.note)}</div>`:""}<div class="r-footer"><div class="r-rule"></div><b>Thank You! Visit Again 🌱</b><br>Website by Dhananjay Web Studio<br><b>Software by Dhananjay Uphade</b></div>`;
+ closeModal("historyModal");window.print();
+}
+
+function updateSales(){let today=new Date().toDateString();document.getElementById("salesStat").textContent=money(savedSales.filter(s=>new Date(s.date).toDateString()===today).reduce((s,x)=>s+x.total,0))}
+document.querySelectorAll(".modal-backdrop").forEach(el=>el.addEventListener("click",e=>{if(e.target===el)el.classList.remove("show")}));
+document.getElementById("billNo").textContent=currentBillNo();renderHeader();renderProducts();renderCart();updateSales();
+</script>
+</body>
+</html>
