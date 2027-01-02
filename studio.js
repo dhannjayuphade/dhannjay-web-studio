@@ -41,3 +41,9 @@ document.querySelectorAll('#toolCards .project').forEach((card,i)=>{
 const bar=add(document.body,'div','bar');
 addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=(h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%';},{passive:true});
 })();
+(function(){
+  const s=document.createElement('section');s.id='patrika';
+  s.innerHTML='<div class="wrap"><div class="panel contactbox"><div class="iconbox" style="margin:auto">💌</div><h2>Digital लग्न पत्रिका</h2><p>तुमच्या लग्नासाठी मोबाईलवर पाठवता येणारी सुंदर digital निमंत्रण पत्रिका.</p><a class="btn primary" href="#contact">चौकशी करा ↗</a></div></div>';
+  s.querySelector('a').onclick=()=>{document.getElementById('visitorNote').value='मला Digital लग्न पत्रिका बनवायची आहे. वधू-वर नावे, तारीख, वेळ आणि ठिकाण: ';};
+  document.getElementById('services').before(s);
+})();
