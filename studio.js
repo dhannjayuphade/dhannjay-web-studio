@@ -47,3 +47,23 @@ addEventListener('scroll',()=>{const h=document.documentElement;bar.style.width=
   s.querySelector('a').onclick=()=>{document.getElementById('visitorNote').value='मला Digital लग्न पत्रिका बनवायची आहे. वधू-वर नावे, तारीख, वेळ आणि ठिकाण: ';};
   document.getElementById('services').before(s);
 })();
+(function(){
+const st=document.createElement('style');
+st.textContent=`
+.welcome{width:100%;max-width:560px}
+.welcome .ring{width:clamp(160px,46vmin,260px);height:clamp(160px,46vmin,260px)}
+.welcome h2{font-size:clamp(34px,8vmin,56px)}
+.welcome p{font-size:clamp(16px,3.6vmin,22px);margin:0}
+.cardshare{position:static;margin:18px 0 0 10px;vertical-align:bottom;padding:12px 16px}
+@media(max-width:550px){
+  .fab{width:54px;height:54px;padding:0;font-size:0;border-radius:50%}
+  .fab:before{content:"🔗";font-size:22px}
+  .actions .btn{flex:1;text-align:center}
+  .footer{padding-bottom:80px}
+}
+@media(min-width:1100px){
+  .cards{gap:24px}
+  .welcome .ring{width:260px;height:260px}
+}`;
+document.head.append(st);
+})();
