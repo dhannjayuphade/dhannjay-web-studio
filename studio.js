@@ -6,7 +6,7 @@ const css=`
 .welcome img{position:relative;width:100%;height:100%;border-radius:50%;object-fit:cover}
 .welcome h2{font-size:38px;margin:28px 0 6px;animation:rise .7s .4s both}
 .welcome p{color:#a8afc6;animation:rise .7s .7s both}
-.logo{display:flex;align-items:center;gap:9px}.navlogo{width:38px;height:38px;border-radius:50%}
+.navlogo{width:38px;height:38px;border-radius:50%;vertical-align:middle;margin-right:9px}
 .herologo{width:150px;height:150px;border-radius:50%;box-shadow:0 0 40px #ff2bd666;animation:glow 3s ease-in-out infinite}
 .project{position:relative;overflow:hidden}
 .project img{transition:transform .6s}.project:hover img{transform:scale(1.05)}
