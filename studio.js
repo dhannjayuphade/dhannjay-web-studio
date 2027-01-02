@@ -68,3 +68,10 @@ st.textContent=`
 }`;
 document.head.append(st);
 })();
+(function(){
+const st=document.createElement('style');
+st.textContent=`
+html{overflow-x:hidden}
+.btn.hl{color:#fff;border:2px solid transparent;font-weight:700;background:linear-gradient(#161b33,#161b33) padding-box,linear-gradient(110deg,#ff2bd6,#8b5cf6,#22d3ee) border-box;animation:glow 2.5s ease-in-out infinite}`;
+document.head.append(st);
+})();
