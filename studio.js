@@ -58,7 +58,8 @@ st.textContent=`
 @media(max-width:550px){
   .fab{width:54px;height:54px;padding:0;font-size:0;border-radius:50%}
   .fab:before{content:"🔗";font-size:22px}
-  .actions .btn{flex:1;text-align:center}
+  .actions{flex-wrap:wrap}
+  .actions .btn{flex:1 1 auto;text-align:center;white-space:nowrap}
   .footer{padding-bottom:80px}
 }
 @media(min-width:1100px){
